@@ -1,7 +1,6 @@
 import { reactive } from "vue";
 import {
   siderMode as defaultSiderMode,
-  iconAPI as defaultIconAPI,
   bookMarks as defaultBookMarks,
   searchJump as defaultSearchJump,
   openBookMarkJump as defaultOpenBookMarkJump,
@@ -10,7 +9,6 @@ import { LocalDB } from "@/assets/ts/db";
 import { defaultEngine } from "@/assets/ts/search";
 
 const db = new LocalDB();
-const iconAPI = db.iconAPI;
 const userbookMarks = db.bookMarks;
 const searchJump = db.searchJump;
 const openBookMarkJump = db.openBookMarkJump;
@@ -24,7 +22,6 @@ const bookMarks =
     : defaultBookMarks;
 
 export const store = reactive({
-  iconAPI: iconAPI ? iconAPI : defaultIconAPI,
   bookMarks: bookMarks,
   isDarkTheme: isDarkTheme,
   siderMode: siderMode,
@@ -36,10 +33,6 @@ export const store = reactive({
       this.siderMode = 0;
     }
   },
-  changeTheme() {
-    this.isDarkTheme = !this.isDarkTheme;
-    db.theme = this.isDarkTheme ? "dark" : "light";
-  },
   searchJump: searchJump ? searchJump : defaultSearchJump,
   openBookMarkJump: openBookMarkJump
     ? openBookMarkJump
@@ -48,14 +41,6 @@ export const store = reactive({
     searchEngine && typeof searchEngine != "string"
       ? searchEngine
       : defaultEngine,
-  setIconAPI(api: string) {
-    if (api) {
-      this.iconAPI = api;
-    } else {
-      this.iconAPI = defaultIconAPI;
-    }
-    db.iconAPI = this.iconAPI;
-  },
   setBookMarks(content: string) {
     if (content) {
       const contentObject: BookMarks[] = JSON.parse(content);

@@ -1,42 +1,41 @@
-import { getUserClientType } from "@/assets/ts/utils";
-import defaultEnginesMap from "@/assets/config/search.json";
-import defaultBookMarks from "@/assets/config/bookmarks.json";
+import { getUserClientType } from '@/assets/ts/utils';
+import defaultEnginesMap from '@/assets/config/search.json';
+import defaultBookMarks from '@/assets/config/bookmarks.json';
 
 // PC
 let siderMode = 1;
-let itemIconSize = 80;
-let itemTitleSize = 20;
+let itemIconSize = 60;
+let itemTitleSize = 16;
 let settingPageWidth = 450;
-let cardItemWidth = "120px";
+let cardItemWidth = '100px';
 // MOBILE
 const setMobileValues = () => {
   siderMode = 0;
   itemIconSize = 45;
   itemTitleSize = 15;
   settingPageWidth = 300;
-  cardItemWidth = "50px";
+  cardItemWidth = '50px';
 };
 
-const searchJump = "_self";
-const openBookMarkJump = "_blank";
+const searchJump = '_self';
+const openBookMarkJump = '_blank';
 
 const contentTheme = {
-  light: "linear-gradient(to top, #fbc2eb 0%, #a6c1ee 100%)",
-  dark: "linear-gradient(-20deg, #2b5876 0%, #4e4376 100%)",
+  // light: "linear-gradient(to top, #fbc2eb 0%, #a6c1ee 100%)",
+  light: ' linear-gradient(to bottom right, #eff6ff, #f5f3ff, #fdf2f8)',
+  dark: 'linear-gradient(-20deg, #2b5876 0%, #4e4376 100%)',
 };
 
-const firstCardTitle = "✨ 常用";
-const cardTitlePrefix = "📎";
-
-const iconAPI = "https://api.faviconkit.com/";
+const firstCardTitle = '✨ 常用';
+const cardTitlePrefix = '📎';
 
 const enginesMap: { [key: string]: string[] } = defaultEnginesMap;
-const defaultEngineKey = "d";
+const defaultEngineKey = 'd';
 
 const bookMarks: BookMarks[] = defaultBookMarks;
 
 const client = getUserClientType();
-if (client == "MOBILE") {
+if (client === 'MOBILE') {
   setMobileValues();
 }
 
@@ -49,7 +48,6 @@ export {
   contentTheme,
   firstCardTitle,
   cardTitlePrefix,
-  iconAPI,
   enginesMap,
   defaultEngineKey,
   searchJump,

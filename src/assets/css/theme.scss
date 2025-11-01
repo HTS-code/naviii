@@ -1,0 +1,42 @@
+// SCSS 变量（仅用于计算或默认值，非颜色值）
+$duration-theme: 0.3s;
+
+// 1. 定义 CSS 变量：亮色主题 (默认)
+:root,
+[data-theme='light'] {
+  // 基础颜色
+  --gradient-background: linear-gradient(to bottom right, #eff6ff, #f5f3ff, #fdf2f8);
+  --color-background-soft: #f8f8f8;
+  --color-text: #2c3e50;
+  --color-text-soft: #757c8a;
+  --color-link: #42b983;
+
+  // 卡片/边框/阴影
+  --color-card-bg: rgba(255, 255, 255, 0.9);
+  --color-card-border: #eaeaea;
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  // 状态
+  --color-primary: #007aff;
+
+  // 额外的过渡效果，让主题切换更平滑
+  transition: background-color $duration-theme, color $duration-theme;
+}
+
+// 2. 定义 CSS 变量：暗色主题
+[data-theme='dark'] {
+  // 基础颜色
+  --gradient-background: linear-gradient(-20deg, #2b5876 0%, #4e4376 100%);
+  --color-background-soft: #242424;
+  --color-text: #e0e0e0;
+  --color-text-soft: #c0c0c0;
+  --color-link: #8edc9c; // 亮色链接
+
+  // 卡片/边框/阴影
+  --color-card-bg: rgba(45, 45, 45, 0.95); // 更深的半透明背景
+  --color-card-border: #444444;
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.5); // 更深的阴影
+
+  // 状态
+  --color-primary: #3c92ff;
+}

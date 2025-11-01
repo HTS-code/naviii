@@ -1,28 +1,22 @@
 <script setup lang="ts">
-import type { StyleValue } from "vue";
-import { ref, reactive, onMounted } from "vue";
-import { NInput, NPopover, NSpace, NTooltip, NButton, NAvatar } from "naive-ui";
-import { LocalDB } from "@/assets/ts/db";
-import { enginesMap } from "@/assets/ts/custom";
-import { getSearchEngine, omniSearch } from "@/assets/ts/search";
-import { store } from "@/store";
-
-const db = new LocalDB();
+import type { StyleValue } from 'vue';
+import { ref, onMounted } from 'vue';
+import { NInput, NPopover, NSpace, NTooltip, NButton, NAvatar } from 'naive-ui';
+import { useSearch } from '@/hooks/useSearch';
+const { searchEngineMap, omniSearch, defaultEngineKey, changeSearchEngineKey } = useSearch();
 let searchRef = ref<HTMLElement | null>(null);
-let searchEngine = reactive(store.searchEngine);
-let searchContent = ref("");
+let searchContent = ref('');
 const itemTooltip: StyleValue = {
-  marginLeft: "20px",
-  width: "max-content",
+  marginLeft: '20px',
+  width: 'max-content',
 };
-
-onMounted(() => {
-  addEventListener("keyup", focusSearchInput);
-  addEventListener("beforeunload", handleBeforeunload);
-});
-
+/**
+ * @method 搜索框聚焦事件
+ * @param e 键盘事件
+ * 当用户按下 '/' 时聚焦
+ */
 const focusSearchInput = (e: KeyboardEvent) => {
-  if (e.code == "Slash") {
+  if (e.code === 'Slash') {
     const el = searchRef.value;
     if (el) {
       el.focus();
@@ -30,31 +24,25 @@ const focusSearchInput = (e: KeyboardEvent) => {
   }
 };
 
-const handleBeforeunload = () => {
-  db.searchEngine = searchEngine;
-};
-
-const changeSearchEngine = (value: string) => {
-  let { key, label } = getSearchEngine(value);
-  searchEngine.key = key;
-  searchEngine.label = label;
-};
-
+/**
+ * @method 键盘事件处理
+ * @param e 键盘事件
+ */
 const handleKeyup = (e: KeyboardEvent) => {
-  if (e.code == "Space" || e.key == "Unidentified") {
-    changeSearchEngine(searchContent.value);
-  } else if (e.code == "Enter") {
-    omniSearch(searchEngine.key, searchContent.value);
+  if (e.code === 'Space' || e.key === 'Unidentified') {
+    changeSearchEngineKey(searchContent.value);
+  } else if (e.code === 'Enter') {
+    omniSearch(defaultEngineKey.value, searchContent.value);
   }
 };
-
-const getSearchIconSrc = (key: string) => {
-  const url = enginesMap[key][1]
-    .replace("http://", "")
-    .replace("https://", "")
-    .split("/")[0];
-  return store.iconAPI + url;
-};
+onMounted(() => {
+  addEventListener('keyup', focusSearchInput);
+  fetch('https://60s.viki.moe/v2/weather')
+    .then((res) => res.json())
+    .then((data) => {
+      console.log('data', data);
+    });
+});
 </script>
 
 <template>
@@ -67,16 +55,12 @@ const getSearchIconSrc = (key: string) => {
       v-show="true"
       v-model:value="searchContent"
       @keyup="handleKeyup"
+      placeholder="输入搜索引擎关键字 + 空格搜索"
     >
       <template #prefix>
-        <n-popover trigger="hover">
+        <n-popover trigger="click">
           <template #trigger>
-            <n-avatar
-              round
-              class="search-prefix"
-              :size="25"
-              :src="getSearchIconSrc(searchEngine.key)"
-            />
+            <IconifyIcon :icon="searchEngineMap[defaultEngineKey]?.icon" class="search-prefix" />
           </template>
           <n-space vertical>
             <n-tooltip
@@ -84,29 +68,25 @@ const getSearchIconSrc = (key: string) => {
               placement="right"
               :show-arrow="false"
               trigger="hover"
-              v-for="(v, k) in enginesMap"
-              :key="k"
+              v-for="(item, key) in searchEngineMap"
+              :key="key"
             >
               <template #trigger>
-                <n-button
-                  dashed
-                  style="width: 125px"
-                  @click="changeSearchEngine(k as string)"
-                >
-                  {{ v[0] }}
-                </n-button>
+                <div class="engine-list" @click="changeSearchEngineKey(key as string)">
+                  <IconifyIcon class="icon" :icon="item.icon" />
+                  <span>{{ item.name }}</span>
+                </div>
               </template>
-              输入关键字"{{ k }}"+空格切换
+              输入关键字"{{ key }}"+空格切换
             </n-tooltip>
           </n-space>
         </n-popover>
       </template>
       <template #suffix>
-        <span
-          class="search-icon icon-zoom-in"
-          @click="omniSearch(searchEngine.key, searchContent)"
-          >🔎</span
-        >
+        <span class="search-icon icon-zoom-in" @click="omniSearch(defaultEngineKey, searchContent)">
+          <!-- 🔎 -->
+          <IconifyIcon icon="streamline-stickies-color:search" style="font-size: 20px" />
+        </span>
       </template>
     </n-input>
   </div>
@@ -114,17 +94,41 @@ const getSearchIconSrc = (key: string) => {
 
 <style scoped>
 :deep(.n-input-wrapper) {
-  padding: 0px 10px;
+  padding: 0px 15px;
 }
 .search-wrapper {
   width: 450px;
   margin: 0px 8px;
 }
 .search-prefix {
-  margin-right: 3px;
+  font-size: 20px;
+  margin-right: 10px;
   cursor: pointer;
 }
-.search-icon:hover {
+.search-icon {
+  display: flex;
+  align-items: center;
   cursor: pointer;
+}
+
+.engine-list {
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  &:hover {
+    cursor: pointer;
+    background-color: var(--color-background-soft);
+  }
+  .icon {
+    font-size: 18px;
+    width: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  span {
+    font-size: 12px;
+  }
 }
 </style>

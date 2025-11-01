@@ -7,7 +7,7 @@ const openProject = () => {
 </script>
 
 <template>
-  <span class="footer">
+  <div class="footer">
     <n-button
       class="project"
       strong
@@ -18,7 +18,7 @@ const openProject = () => {
     >
       Powered by 🛰️naviii
     </n-button>
-  </span>
+  </div>
 </template>
 
 <style scoped>

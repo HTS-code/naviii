@@ -20,7 +20,7 @@ import { LocalDB } from "@/assets/ts/db";
 
 const message = useMessage();
 const db = new LocalDB();
-let inputIconAPI = ref(store.iconAPI);
+let inputIconAPI = ref();
 let inputBookMarks = ref(JSON.stringify(store.bookMarks, null, 2));
 let searchSelectValue = ref(store.searchJump);
 let searchSelectOptions = [
@@ -49,13 +49,13 @@ const saveData = () => {
   try {
     store.setSearchJump(searchSelectValue.value);
     store.setOpenBookMarkJump(openSelectValue.value);
-    if (inputIconAPI.value[inputIconAPI.value.length - 1] != "/") {
-      inputIconAPI.value += "/";
-    }
-    store.setIconAPI(inputIconAPI.value);
-    if (inputIconAPI.value == "") {
-      inputIconAPI.value = store.iconAPI;
-    }
+    // if (inputIconAPI.value[inputIconAPI.value.length - 1] != "/") {
+    //   inputIconAPI.value += "/";
+    // }
+    // store.setIconAPI(inputIconAPI.value);
+    // if (inputIconAPI.value == "") {
+    //   inputIconAPI.value = store.iconAPI;
+    // }
     try {
       store.setBookMarks(inputBookMarks.value);
     } catch (e) {

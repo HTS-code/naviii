@@ -1,0 +1,22 @@
+{
+  "g": {
+    "name": "google",
+    "url": "https://www.google.com/search?q=",
+    "icon": "logos:google-icon"
+  },
+  "b": {
+    "name": "Bing",
+    "url": "https://cn.bing.com/search?q=",
+    "icon": "logos:bing"
+  },
+  "e": {
+    "name": "Edge",
+    "url": "https://cn.bing.com/search?q=",
+    "icon": "logos:microsoft-edge"
+  },
+  "gh": {
+    "name": "Github",
+    "url": "https://github.com/search?q=",
+    "icon": "logos:github-icon"
+  }
+}

@@ -6,7 +6,7 @@ import {
   zhCN,
   dateZhCN,
 } from "naive-ui";
-import HomePage from "@/components/HomePage.vue";
+import HomePage from "@/layout/HomePage.vue";
 import { store } from "@/store";
 </script>
 
@@ -29,6 +29,8 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  background-color: var(--color-background) !important;
+  color: var(--color-text) !important;
 }
 #app {
   width: 100%;
